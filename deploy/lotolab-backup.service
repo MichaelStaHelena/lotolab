@@ -1,0 +1,18 @@
+[Unit]
+Description=Backup diario LotoLab
+
+[Service]
+Type=oneshot
+User=lotolab
+Group=lotolab
+WorkingDirectory=/opt/lotolab
+EnvironmentFile=/etc/lotolab/lotolab.env
+ExecStart=/opt/lotolab/.venv/bin/python -m lotolab backup --destination /var/backups/lotolab
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/lotolab /var/backups/lotolab
+MemoryMax=256M
+CPUQuota=50%

@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<h1>Auditoria</h1><p>Últimos 200 eventos. Alterações de resultados e cancelamentos preservam os dados anteriores. O histórico completo permanece no backup do banco.</p>{% for event in events %}<article class="card"><h2>#{{ event.id }} · {{ event.action }}</h2><p class="muted">{{ event.at }} (UTC)</p><pre>{{ event.payload }}</pre></article>{% else %}<p>Nenhum evento registrado.</p>{% endfor %}{% endblock %}

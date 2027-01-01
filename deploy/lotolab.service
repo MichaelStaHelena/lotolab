@@ -1,0 +1,23 @@
+[Unit]
+Description=LotoLab - Minhas apostas
+After=network.target
+
+[Service]
+User=lotolab
+Group=lotolab
+WorkingDirectory=/opt/lotolab
+EnvironmentFile=/etc/lotolab/lotolab.env
+ExecStart=/opt/lotolab/.venv/bin/uvicorn lotolab.web:create_app --factory --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/lotolab
+MemoryMax=512M
+CPUQuota=100%
+
+[Install]
+WantedBy=multi-user.target
